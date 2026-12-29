@@ -37,6 +37,7 @@ app.get("/", (req, res) => {
 });
 
 // Code execution API
+
 app.post("/run", async (req, res) => {
   try {
     const { code, language, input } = req.body;
@@ -71,6 +72,7 @@ app.post("/run", async (req, res) => {
         }),
       },
     );
+
     const responseText = await response.text();
 
     if (!response.ok) {
@@ -82,7 +84,7 @@ app.post("/run", async (req, res) => {
       });
     }
 
-    const result = await response.json();
+    const result = JSON.parse(responseText);
 
     res.json({
       output: result.stdout || "",
@@ -99,6 +101,7 @@ app.post("/run", async (req, res) => {
     });
   }
 });
+
 
 // Create room API
 app.post("/create-room", async (req, res) => {
