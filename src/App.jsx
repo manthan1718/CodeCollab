@@ -16,7 +16,7 @@ function Home() {
     console.log("Room created:", id);
 
     try {
-      const response = await fetch("http://localhost:5000/create-room", {
+      const response = await fetch("https://codecollab-yn86.onrender.com/create-room", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -51,7 +51,7 @@ function Home() {
     const id = joinId.trim();
 
     try {
-      const response = await fetch(`http://localhost:5000/room/${id}`);
+      const response = await fetch(`https://codecollab-yn86.onrender.com/room/${id}`);
 
       const result = await response.json();
 

@@ -27,7 +27,7 @@ function InterviewRoom() {
   useEffect(() => {
     async function fetchRoom() {
       try {
-        const response = await fetch(`http://localhost:5000/room/${roomId}`);
+        const response = await fetch(`https://codecollab-yn86.onrender.com/room/${roomId}`);
 
         const result = await response.json();
 
@@ -123,7 +123,7 @@ function InterviewRoom() {
     setOutput("Sending code to backend...");
 
     try {
-      const response = await fetch("http://localhost:5000/run", {
+      const response = await fetch("https://codecollab-yn86.onrender.com/run", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
