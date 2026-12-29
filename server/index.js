@@ -10,16 +10,24 @@ dotenv.config();
 
 const app = express();
 
-app.use(cors());
-app.use(express.json());
+const allowedOrigins = (
+  process.env.FRONTEND_URL || "http://localhost:5173"
+).split(",");
 
+app.use(
+  cors({
+    origin: allowedOrigins,
+  }),
+);
+
+app.use(express.json());
 // Create HTTP server
 const httpServer = createServer(app);
 
 // Attach Socket.IO
 const io = new Server(httpServer, {
   cors: {
-    origin: "http://localhost:5173",
+    origin: allowedOrigins,
     methods: ["GET", "POST"],
   },
 });
@@ -211,16 +219,23 @@ io.on("connection", (socket) => {
 });
 
 // Connect MongoDB and start server
-mongoose
-  .connect(process.env.MONGO_URI)
-  .then(() => {
+const PORT = process.env.PORT || 5000;
+
+async function startServer() {
+  try {
+    await mongoose.connect(process.env.MONGO_URI);
+
     console.log("MongoDB connected successfully");
     console.log("Database name:", mongoose.connection.name);
 
-    httpServer.listen(5000, () => {
-      console.log("Server is running on port 5000");
+    httpServer.listen(PORT, () => {
+      console.log(`Server is running on port ${PORT}`);
     });
-  })
-  .catch((error) => {
-    console.log("MongoDB connection error:", error);
-  });
+
+  } catch (error) {
+    console.error("MongoDB connection error:", error);
+    process.exit(1);
+  }
+}
+
+startServer();
